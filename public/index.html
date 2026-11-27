@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karahi Express</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f2;color:#14201c}
+  header{background:#0b6b4f;color:#fff;padding:28px 20px}
+  header h1{margin:0;font-size:32px}
+  header p{margin:6px 0 0;opacity:.9}
+  main{max-width:640px;margin:0 auto;padding:20px}
+  .row{display:flex;justify-content:space-between;background:#fff;border:1px solid #d5ddd7;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+  .badge{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;background:#14201c;color:#f2b441;font:13px ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header>
+  <h1>Karahi Express</h1>
+  <p id="tagline">Fresh food from Karachi kitchens, delivered fast.</p>
+  <span class="badge" id="ver">loading version...</span>
+</header>
+<main>
+  <h2>Menu</h2>
+  <div id="menu"></div>
+</main>
+<script>
+fetch('/api/version').then(r=>r.json()).then(v=>{
+  document.getElementById('ver').textContent='v'+v.version+' | build #'+v.build+' | commit '+v.commit;
+});
+fetch('/api/menu').then(r=>r.json()).then(items=>{
+  document.getElementById('menu').innerHTML=items.map(i=>'<div class="row"><span>'+i.name+'</span><b>Rs '+i.price+'</b></div>').join('');
+});
+</script>
+</body>
+</html>
