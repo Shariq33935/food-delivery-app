@@ -1,6 +1,6 @@
 {
   "name": "food-delivery-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Karahi Express: food delivery demo app with a GitHub Actions + AWS CI/CD pipeline",
   "main": "src/server.js",
   "scripts": {
